@@ -1,0 +1,66 @@
+<template>
+    <template if:true={open}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        <template if:true={task.id}>Edit Task</template>
+                        <template if:false={task.id}>New Task</template>
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-input
+                        data-field="subject"
+                        label="Subject"
+                        placeholder="Enter subject (min 5 characters)"
+                        value={subject}
+                        onchange={handleSubjectChange}
+                    ></lightning-input>
+                    <lightning-textarea
+                        class="slds-m-top_small"
+                        label="Description"
+                        placeholder="Optional description"
+                        value={description}
+                        onchange={handleDescriptionChange}
+                    ></lightning-textarea>
+                    <div class="slds-m-top_small modal-row">
+                        <lightning-input
+                            data-field="dueDate"
+                            type="date"
+                            label="Due Date"
+                            placeholder="Select due date"
+                            value={dueDate}
+                            onchange={handleDueDateChange}
+                        ></lightning-input>
+                        <lightning-combobox
+                            label="Priority"
+                            value={priority}
+                            options={priorityOptions}
+                            onchange={handlePriorityChange}
+                        ></lightning-combobox>
+                        <lightning-combobox
+                            label="Status"
+                            value={status}
+                            options={statusOptions}
+                            onchange={handleStatusChange}
+                        ></lightning-combobox>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        variant="neutral"
+                        label="Cancel"
+                        onclick={handleCancel}
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-m-left_small"
+                        variant="brand"
+                        label="Save"
+                        onclick={handleSave}
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
