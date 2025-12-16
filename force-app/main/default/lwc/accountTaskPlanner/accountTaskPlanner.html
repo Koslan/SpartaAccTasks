@@ -1,0 +1,38 @@
+<template>
+    <lightning-card>
+        <div class="header">
+            <div>
+                <h2 class="title">Account Tasks</h2>
+            </div>
+            <lightning-button
+                label="New Task"
+                variant="brand"
+                onclick={handleCreateNewAccountTask}
+            ></lightning-button>
+        </div>
+
+        <div class="body slds-p-around_small">
+            <lightning-datatable
+                key-field="id"
+                data={accountTasks}
+                columns={columns}
+                hide-checkbox-column
+                show-row-number-column
+                sorted-by={sortByColumnName}
+                sorted-direction={sortDirection}
+                onsort={handleDatatableSort}
+                onrowaction={handleDatatableRowAction}
+            >
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+
+    <c-account-task-editor
+        open={isModalOpen}
+        task={currentAccountTask}
+        priority-options={priorityOptions}
+        status-options={statusOptions}
+        onsave={handleEditorSave}
+        oncancel={handleAccountTaskEditorCancel}
+    ></c-account-task-editor>
+</template>
